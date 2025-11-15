@@ -1,0 +1,77 @@
+<%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+  <main class="container mx-auto bg-white shadow-lg rounded-lg p-8 mt-10 max-w-6xl">
+    <h2
+     class="text-3xl text-red-500 font-bold text-center mb-8">
+      Details of <%= home.houseName %>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Image Section -->
+      <div class="rounded-lg overflow-hidden shadow-md">
+        <img 
+          src="<%= home.photoUrl %>" 
+          alt="<%= home.houseName %>" 
+          class="w-full h-96 object-cover"
+          onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'"
+        >
+      </div>
+      <!-- Details Section -->
+      <div class="space-y-6">
+        <!-- House Name -->
+        <div class="border-b border-gray-200 pb-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+            <span class="mr-2">🏠</span> Property Name
+          </h2>
+          <p class="text-gray-600 text-lg font-medium">
+            <%= home.houseName %>
+          </p>
+        </div>
+        
+        <!-- Location -->
+        <div class="border-b border-gray-200 pb-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+            <span class="mr-2">📍</span> Location
+          </h2>
+          <p class="text-gray-600 text-lg">
+            <%= home.location %>
+          </p>
+        </div>
+        
+        <!-- Price -->
+        <div class="border-b border-gray-200 pb-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+            <span class="mr-2">💰</span> Price
+          </h2>
+          <p class="text-red-500 text-2xl font-bold">
+            ₹<%= home.price %> <span class="text-gray-500 text-lg font-normal">/ Night</span>
+          </p>
+        </div>
+        
+        <!-- Rating -->
+        <div class="border-b border-gray-200 pb-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+            <span class="mr-2">⭐</span> Rating
+          </h2>
+          <div class="flex items-center">
+            <div class="flex text-yellow-400 text-xl mr-2">
+              <% for(let i = 1; i <= 5; i++) { %>
+                <span><%= i <= home.rating ? '★' : '☆' %></span>
+              <% } %>
+            </div>
+            <span class="text-lg font-medium text-gray-700">
+              <%= home.rating %> out of 5
+            </span>
+          </div>
+        </div>
+        
+        <!-- Action Buttons -->
+       <div class="mt-2"> 
+            <%- include('../partials/favourite') %>
+       </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<header class="bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md">
+  <% const navUser = (typeof user !== "undefined" && user) ? user : (locals.user
+  || null); %>
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- Brand -->
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 font-semibold text-xl tracking-tight hover:opacity-90"
+      >
+        <span class="inline-block rounded bg-white/10 px-2 py-1">AirBnB</span>
+      </a>
+
+      <!-- Mobile toggle -->
+      <button
+        id="navToggle"
+        class="md:hidden inline-flex items-center justify-center rounded-md p-2 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/30"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg
+          class="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </button>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-1">
+        <li>
+          <a
+            href="/"
+            class="px-3 py-2 rounded-md text-sm font-medium <%= currentPage === 'index' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Home</a
+          >
+        </li>
+        <% if (isLoggedIn) { %> <% if (navUser && navUser.userType === 'guest')
+        { %>
+        <li>
+          <a
+            href="/homes"
+            class="px-3 py-2 rounded-md text-sm font-medium <%= currentPage === 'Home' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Homes-List</a
+          >
+        </li>
+        <li>
+          <a
+            href="/favourites"
+            class="px-3 py-2 rounded-md text-sm font-medium <%= currentPage === 'favourites' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Favourites</a
+          >
+        </li>
+        <li>
+          <a
+            href="/bookings"
+            class="px-3 py-2 rounded-md text-sm font-medium <%= currentPage === 'bookings' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Bookings</a
+          >
+        </li>
+        <%}else{%>
+        <li>
+          <a
+            href="/host/host-home-list"
+            class="px-3 py-2 rounded-md text-sm font-medium <%= currentPage === 'host-homes' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Host Homes</a
+          >
+        </li>
+        <li>
+          <a
+            href="/host/add-home"
+            class="px-3 py-2 rounded-md text-sm font-medium <%= currentPage === 'addHome' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Add Home</a
+          >
+        </li>
+        <% } %> <% } %>
+      </ul>
+
+      <!-- Desktop actions -->
+      <div class="hidden md:flex items-center gap-2">
+        <% if (!isLoggedIn) { %>
+        <a
+          href="/login"
+          class="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium bg-white text-red-600 hover:bg-red-50 transition"
+          >Login</a
+        >
+        <a
+          href="/signup"
+          class="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium bg-red-700 hover:bg-red-600 transition"
+          >Sign Up</a
+        >
+        <% } else { %>
+        <form action="/logout" method="POST" class="inline">
+          <button
+            type="submit"
+            class="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium bg-white/10 hover:bg-white/20 transition"
+          >
+            Logout
+          </button>
+        </form>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+      <ul class="space-y-1 py-3">
+        <li>
+          <a
+            href="/"
+            class="block px-3 py-2 rounded-md text-base font-medium <%= currentPage === 'index' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Home</a
+          >
+        </li>
+      <% if (isLoggedIn) { %>
+        <% if (navUser && navUser.userType === 'guest') { %>
+        <li>
+          <a
+            href="/homes"
+            class="block px-3 py-2 rounded-md text-base font-medium <%= currentPage === 'Home' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Homes-List</a
+          >
+        </li>
+        <li>
+          <a
+            href="/favourites"
+            class="block px-3 py-2 rounded-md text-base font-medium <%= currentPage === 'favourites' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Favourites</a
+          >
+        </li>
+        <li>
+          <a
+            href="/bookings"
+            class="block px-3 py-2 rounded-md text-base font-medium <%= currentPage === 'bookings' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Bookings</a
+          >
+        </li>
+        <%}else{%>
+        <li>
+          <a
+            href="/host/host-home-list"
+            class="block px-3 py-2 rounded-md text-base font-medium <%= currentPage === 'host-homes' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Host Homes</a
+          >
+        </li>
+        <li>
+          <a
+            href="/host/add-home"
+            class="block px-3 py-2 rounded-md text-base font-medium <%= currentPage === 'addHome' ? 'bg-white/15' : 'hover:bg-white/10' %>"
+            >Add Home</a
+          >
+        </li>
+        <% } %> <% } %>
+      </ul>
+      <div
+        class="border-t border-white/10 mt-2 pt-3 px-1 flex items-center gap-2"
+      >
+        <% if (!isLoggedIn) { %>
+        <a
+          href="/login"
+          class="w-full text-center px-3 py-2 rounded-md text-base font-medium bg-white text-red-600 hover:bg-red-50 transition"
+          >Login</a
+        >
+        <a
+          href="/signup"
+          class="w-full text-center px-3 py-2 rounded-md text-base font-medium bg-red-700 hover:bg-red-600 transition"
+          >Sign Up</a
+        >
+        <% } else { %>
+        <form action="/logout" method="POST" class="w-full">
+          <button
+            type="submit"
+            class="w-full text-left px-3 py-2 rounded-md text-base font-medium bg-white/10 hover:bg-white/20 transition"
+          >
+            Logout
+          </button>
+        </form>
+        <% } %>
+      </div>
+    </div>
+  </nav>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("navToggle");
+    const menu = document.getElementById("mobile-menu");
+    if (btn && menu)
+      btn.addEventListener("click", () => menu.classList.toggle("hidden"));
+  });
+</script>

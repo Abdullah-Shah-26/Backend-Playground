@@ -1,0 +1,14 @@
+<form
+  action="/favourites"
+  method="POST"
+  onsubmit="console.log('Form submitting with ID:', '<%= home._id %>');"
+>
+  <button
+    type="submit"
+    class="bg-green-300 p-2 hover:bg-green-500"
+    onclick="console.log('Add to Favourite button clicked');"
+  >
+    Add to Favourite
+  </button>
+  <input type="hidden" name="id" value="<%= home._id %>" />
+</form>
